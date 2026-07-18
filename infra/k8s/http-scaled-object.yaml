@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: expert-torvalds-5089d02156-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-c29455-coll-26cd4523b9f7422c80c76c96c154e351/ # e.g. /infallible-naveen-... expert-torvalds-5089d02156/
+  scaleTargetRef:
+    name: expert-torvalds-5089d02156-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: expert-torvalds-5089d02156-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
